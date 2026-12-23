@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>寻汐</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#2b2a52" />
+<link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="寻汐，一段走向海底的旅程"></canvas>
+
+<div id="ui" data-state="loading">
+  <div id="load" role="status" aria-label="正在载入"><div class="pearls"></div></div>
+
+  <section id="title" class="screen">
+    <div class="poem">
+      <h1>寻汐</h1>
+      <p>海去了月亮上。<br />顺着它垂下的水线，<br />把海唱回来。</p>
+    </div>
+    <nav>
+      <button id="start">启程</button>
+      <button id="resume" hidden></button>
+    </nav>
+  </section>
+
+  <div id="lines" aria-live="polite"></div>
+  <div id="chapter" aria-live="polite"><i></i><b></b></div>
+  <div id="hint" aria-live="polite"></div>
+  <button id="menu" class="round" aria-label="暂停" title="暂停"></button>
+  <div id="touch">
+    <button id="t-sing" class="round">唱</button>
+    <button id="t-jump" class="round">跃</button>
+  </div>
+
+  <section id="pause" class="screen" role="dialog" aria-label="暂停">
+    <div class="sheet">
+      <h2>歇一会儿</h2>
+      <nav>
+        <button id="go">继续</button>
+        <button id="recall">回到最近的光亮处</button>
+        <button id="full">全屏</button>
+      </nav>
+      <div class="row"><span>从这里走起</span><div id="chapters"></div></div>
+      <div class="row"><label for="vol">声音</label><input id="vol" type="range" min="0" max="8" step="1" /></div>
+      <div class="row"><label for="sens">视角快慢</label><input id="sens" type="range" min="1" max="8" step="1" /></div>
+      <dl id="keys"></dl>
+    </div>
+  </section>
+
+  <section id="ending" class="screen">
+    <div class="poem">
+      <h2>海回来了。</h2>
+      <p>谢谢你，<br />陪它走了这么远。</p>
+    </div>
+    <nav><button id="again">再走一次</button></nav>
+  </section>
+
+  <p id="fail" hidden>这里打不开寻汐：浏览器没有可用的 WebGL 2。请换用较新的 Chrome、Edge、Safari 或 Firefox，并开启硬件加速。</p>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
